@@ -72,6 +72,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js" crossorigin="anonymous"></script>
-  <script src="app.bundle.js"></script>
+  <script type="importmap">{ "imports": { "@stellar/stellar-sdk": "./web/sdk-shim.js" } }</script>
+  <script type="module" src="web/app.js"></script>
 </body>
 </html>

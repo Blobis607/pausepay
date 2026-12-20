@@ -5,8 +5,7 @@
   "scripts": {
     "test": "node --test tests/lib.test.js tests/scamcheck.test.js",
     "pausepay": "node src/cli.js",
-    "build": "esbuild web/app.js --bundle --format=iife --platform=browser --alias:@stellar/stellar-sdk=./web/sdk-shim.js --outfile=docs/app.bundle.js",
-    "start": "npx serve docs"
+    "start": "npx serve ."
   },
   "type": "module",
   "dependencies": {
@@ -14,8 +13,5 @@
   },
   "engines": {
     "node": ">=18"
-  },
-  "devDependencies": {
-    "esbuild": "^0.28.2"
   }
 }

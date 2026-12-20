@@ -20,12 +20,12 @@ At every moment exactly one of them can open it (a test proves this). No custom 
 ## Status (honest)
 - Done and tested offline: the rules, input checks, countdown logic (`npm test`, 12 tests in total).
 - Done and run live on Stellar testnet (20 Dec 2026): the command line (`src/cli.js`) sent, cancelled and claimed payments. Proof below.
-- Done, tested with a simulated network: the web page (`docs/`) with the "why are you paying?" pause check (`src/scamcheck.js`, 6 tests).
+- Done, tested with a simulated network: the web page (`index.html`, `web/app.js`) with the "why are you paying?" pause check (`src/scamcheck.js`, 6 tests).
 - Not built yet: connecting a real wallet (Varial, formerly Freighter). The web page runs in **demo mode**: it makes two free testnet wallets in your browser so one person can play sender and receiver.
 - Testnet only. Do not use real money or real secret keys.
 
 ## How to run
-**Web demo (easiest):** open `docs/index.html` in Chrome, or visit the live link: _GitHub Pages link to be added_.
+**Web demo (easiest):** visit https://blobis607.github.io/pausepay/ , or run it yourself: `npm install` then `npm start`, and open the address it prints. (Opening `index.html` by double-click does not work, because browsers block JavaScript modules from files.)
 
 1. Click **Create demo wallets**.
 2. Pick a reason (try "A fee to get a job") and read the pause check.
@@ -33,7 +33,7 @@ At every moment exactly one of them can open it (a test proves this). No custom 
 4. Press **Claim (receiver)** at once: the network refuses. Press **Cancel (sender)**: the money comes back.
 5. Send again, wait for the timer, then **Claim (receiver)** works. Every step has a "see proof" link.
 
-To rebuild the page after changing code: `npm install` then `npm run build`. To serve it locally: `npm start`.
+No build step: the page loads `web/app.js`, which uses the same `src/lib.js` and `src/scamcheck.js` as the tests and the command line.
 
 **Command line:**
 ```
