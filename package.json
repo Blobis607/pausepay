@@ -12,6 +12,6 @@
     "@stellar/stellar-sdk": "^17.5.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   }
 }

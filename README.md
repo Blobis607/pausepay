@@ -45,7 +45,7 @@ npm run pausepay -- status
 npm run pausepay -- cancel           # sender, inside the window
 npm run pausepay -- claim            # receiver, after the window
 ```
-Requires Node 18 or newer.
+Requires Node 22.12 or newer (the Stellar SDK needs it).
 
 ## Proof on Stellar testnet
 Run on 20 Dec 2026 (times UTC). Each link opens the record on stellar.expert, which also prints the rule in plain words.

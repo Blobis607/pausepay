@@ -1,5 +1,6 @@
 # Runs PausePay's tests on GitHub's computers every time code changes.
 # A green tick on the repo means all tests passed.
+# Node 22.12+ is required by @stellar/stellar-sdk 17.
 name: tests
 
 on:
@@ -9,13 +10,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node: [18, 22]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 22
       - run: npm install
       - run: npm test
