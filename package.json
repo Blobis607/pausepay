@@ -1,0 +1,21 @@
+{
+  "name": "pausepay",
+  "version": "0.1.0",
+  "description": "Undo-window payments on Stellar",
+  "scripts": {
+    "test": "node --test tests/lib.test.js tests/scamcheck.test.js",
+    "pausepay": "node src/cli.js",
+    "build": "esbuild web/app.js --bundle --format=iife --platform=browser --alias:@stellar/stellar-sdk=./web/sdk-shim.js --outfile=docs/app.bundle.js",
+    "start": "npx serve docs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
