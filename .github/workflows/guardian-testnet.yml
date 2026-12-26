@@ -18,9 +18,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup target add wasm32v1-none
+      - name: Install the Stellar CLI (official script)
+        run: |
+          curl -fsSL https://github.com/stellar/stellar-cli/raw/main/install.sh | sh
+          for d in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin"; do echo "$d" >> "$GITHUB_PATH"; done
+      - run: stellar --version
       - name: Build the contract
         working-directory: contracts/guardian
-        run: cargo build --target wasm32v1-none --release
+        run: stellar contract build
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,6 +38,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add proof/
           git commit -m "Testnet proof: PausePay Guardian demo run" || echo "nothing to commit"
+          git pull --rebase
           git push
       - uses: actions/upload-artifact@v4
         with:

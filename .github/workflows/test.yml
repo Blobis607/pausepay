@@ -29,7 +29,13 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
-      - run: cargo build --target wasm32v1-none --release
+      - name: Install the Stellar CLI (official script)
+        run: |
+          curl -fsSL https://github.com/stellar/stellar-cli/raw/main/install.sh | sh
+          for d in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin"; do echo "$d" >> "$GITHUB_PATH"; done
+      - run: stellar --version
+      - name: Build the contract (wasm)
+        run: stellar contract build
       - uses: actions/upload-artifact@v4
         with:
           name: pausepay_guardian.wasm
