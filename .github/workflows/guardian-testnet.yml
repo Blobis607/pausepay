@@ -18,10 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup target add wasm32v1-none
-      - name: Install the Stellar CLI (official script)
-        run: |
-          curl -fsSL https://github.com/stellar/stellar-cli/raw/main/install.sh | sh
-          for d in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin"; do echo "$d" >> "$GITHUB_PATH"; done
+      - name: Install the Stellar CLI (official action)
+        uses: stellar/stellar-cli@v30.1.0
       - run: stellar --version
       - name: Build the contract
         working-directory: contracts/guardian

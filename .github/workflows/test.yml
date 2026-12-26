@@ -29,10 +29,8 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
-      - name: Install the Stellar CLI (official script)
-        run: |
-          curl -fsSL https://github.com/stellar/stellar-cli/raw/main/install.sh | sh
-          for d in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin"; do echo "$d" >> "$GITHUB_PATH"; done
+      - name: Install the Stellar CLI (official action; soroban-sdk 30 needs v30+)
+        uses: stellar/stellar-cli@v30.1.0
       - run: stellar --version
       - name: Build the contract (wasm)
         run: stellar contract build
