@@ -1,0 +1,106 @@
+{
+  "network": "testnet",
+  "contractId": "CAAHZFFY4MVJNQXMUDZCDFFMAZLPXBB35U5S2H4KTJNMT6HORRZFGFAA",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "ranAt": "2026-12-26T05:21:41.171Z",
+  "steps": [
+    {
+      "step": "Accounts",
+      "detail": "Gran GAC4D63WHF54OO5YVYIRBJXGPIVT7OEWQHZ2C66ABGSPJ6SFFHEREGVE · Stranger GASHRMLN5CB3SHAV7G5OWDQHJ66LXMFR6XVRE3HSFP4NUMUZ3CLBLTX5 · Daughter (guardian) GA6MRCEGRA7ZENUKR7EWIR2HVRN2RU4HSF6MFYXP6JFJ7XLRTZESGWAT",
+      "hash": null,
+      "link": null,
+      "at": "2026-12-26T05:19:46.296Z"
+    },
+    {
+      "step": "Upload contract code",
+      "detail": "9824 bytes",
+      "hash": "98c9a527880e15cfbe7747de827d2d026e6f8b40363812afc1be230f0eacc8ec",
+      "link": "https://stellar.expert/explorer/testnet/tx/98c9a527880e15cfbe7747de827d2d026e6f8b40363812afc1be230f0eacc8ec",
+      "at": "2026-12-26T05:19:51.083Z"
+    },
+    {
+      "step": "Create contract",
+      "detail": "contract CAAHZFFY4MVJNQXMUDZCDFFMAZLPXBB35U5S2H4KTJNMT6HORRZFGFAA (wasm sha256 2c576ca07bff201e7a5f04852114c5f8096dcd4e586a9aa3c9a539b1bbf20a72)",
+      "hash": "58929a541a83c0ea9b611fc57b70ee271c358fadb1a2b396b6a9b19f5ee3ac5f",
+      "link": "https://stellar.expert/explorer/testnet/tx/58929a541a83c0ea9b611fc57b70ee271c358fadb1a2b396b6a9b19f5ee3ac5f",
+      "at": "2026-12-26T05:19:55.583Z"
+    },
+    {
+      "step": "1. Gran sends 50 XLM, 5-minute undo window, Daughter as guardian",
+      "detail": "payment #0",
+      "hash": "29cbee8758f07bfe2f7213270e7731a635ca30b64d04d5e4744c7dccd9863f08",
+      "link": "https://stellar.expert/explorer/testnet/tx/29cbee8758f07bfe2f7213270e7731a635ca30b64d04d5e4744c7dccd9863f08",
+      "at": "2026-12-26T05:20:01.189Z"
+    },
+    {
+      "step": "1. Daughter freezes it",
+      "detail": "payment #0 frozen",
+      "hash": "b83a0e5617d98554f0f39771c584bc8023b4b73ff820173353ebbbe1f7670bd4",
+      "link": "https://stellar.expert/explorer/testnet/tx/b83a0e5617d98554f0f39771c584bc8023b4b73ff820173353ebbbe1f7670bd4",
+      "at": "2026-12-26T05:20:05.685Z"
+    },
+    {
+      "step": "1. Stranger tries to collect",
+      "detail": "refused by the contract (NotWaiting), checked by simulation, nothing sent",
+      "hash": null,
+      "link": null,
+      "at": "2026-12-26T05:20:05.820Z"
+    },
+    {
+      "step": "1. Gran cancels: money back to Gran",
+      "detail": "payment #0 cancelled",
+      "hash": "536ba7b3e5208e9036f1f85a5d5770c6d8ce05ccd6b79857103271c438805553",
+      "link": "https://stellar.expert/explorer/testnet/tx/536ba7b3e5208e9036f1f85a5d5770c6d8ce05ccd6b79857103271c438805553",
+      "at": "2026-12-26T05:20:10.319Z"
+    },
+    {
+      "step": "2. Gran sends 20 XLM, 30-second window, Daughter as guardian",
+      "detail": "payment #1",
+      "hash": "353bc7845ae6ae37339fe34d266ad8a59197b3eafb4ea60f7d3dee2e43a0f196",
+      "link": "https://stellar.expert/explorer/testnet/tx/353bc7845ae6ae37339fe34d266ad8a59197b3eafb4ea60f7d3dee2e43a0f196",
+      "at": "2026-12-26T05:20:15.911Z"
+    },
+    {
+      "step": "2. Daughter freezes it to check",
+      "detail": "payment #1 frozen",
+      "hash": "13cf684f9c19b13fd327bd38d45b7c2b6a4f4f9dd151369b27d68430ef8ecd6b",
+      "link": "https://stellar.expert/explorer/testnet/tx/13cf684f9c19b13fd327bd38d45b7c2b6a4f4f9dd151369b27d68430ef8ecd6b",
+      "at": "2026-12-26T05:20:20.399Z"
+    },
+    {
+      "step": "2. Daughter releases it (it was genuine)",
+      "detail": "payment #1 released",
+      "hash": "897f8f0c26740fd963ac64f0f457370686dcde0df7f8c44bc6ec5b06b5ceff3b",
+      "link": "https://stellar.expert/explorer/testnet/tx/897f8f0c26740fd963ac64f0f457370686dcde0df7f8c44bc6ec5b06b5ceff3b",
+      "at": "2026-12-26T05:20:25.949Z"
+    },
+    {
+      "step": "2. Receiver collects after the window",
+      "detail": "receiver collected payment #1",
+      "hash": "5712c54e8c16a74e9cfecbd49ef14adc7452d79e924af1444f90c29c01e844a7",
+      "link": "https://stellar.expert/explorer/testnet/tx/5712c54e8c16a74e9cfecbd49ef14adc7452d79e924af1444f90c29c01e844a7",
+      "at": "2026-12-26T05:21:00.688Z"
+    },
+    {
+      "step": "3. Gran sends 5 XLM, 30-second window, no guardian",
+      "detail": "payment #2",
+      "hash": "a0c9523f21892d04ab5ced8ec81df1dd24ee2152de2f01fb06334ef4f68f38a2",
+      "link": "https://stellar.expert/explorer/testnet/tx/a0c9523f21892d04ab5ced8ec81df1dd24ee2152de2f01fb06334ef4f68f38a2",
+      "at": "2026-12-26T05:21:06.321Z"
+    },
+    {
+      "step": "3. Someone tries to freeze it",
+      "detail": "refused: this payment has no guardian",
+      "hash": null,
+      "link": null,
+      "at": "2026-12-26T05:21:06.469Z"
+    },
+    {
+      "step": "3. Receiver collects after the window",
+      "detail": "receiver collected payment #2",
+      "hash": "755c87cc44df04e7f749ff88d429d471370382d3d917127f66cce28abe5bc74a",
+      "link": "https://stellar.expert/explorer/testnet/tx/755c87cc44df04e7f749ff88d429d471370382d3d917127f66cce28abe5bc74a",
+      "at": "2026-12-26T05:21:41.171Z"
+    }
+  ]
+}
