@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PausePay Simple undo (no contract)</title>
+  <meta name="description" content="Send money with a short undo window, enforced by the Stellar network. Testnet demo.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pause<span>Pay</span></h1>
+    <p class="tag">Send money with an undo window. The Stellar network enforces it.</p>
+    <p class="banner">Testnet demo: the coins are free and have no value. Never type a real wallet's secret key here.</p>
+  </header>
+
+  <main>
+    <section class="card how">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>You send.</b> The money waits in an envelope the network holds.</li>
+        <li><b>Undo window.</b> Until the timer ends, only <em>you</em> can take it back.</li>
+        <li><b>Then it's theirs.</b> After the timer, only the receiver can collect.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>1. Wallets</h2>
+      <p class="muted">Demo mode makes two test wallets in this browser, so you can play both sender and receiver.</p>
+      <button id="setup-btn">Create demo wallets</button>
+      <div id="wallets" class="wallets" hidden>
+        <div><span class="label">Sender</span><code id="sender-addr"></code><span id="sender-bal"></span></div>
+        <div><span class="label">Receiver</span><code id="receiver-addr"></code><span id="receiver-bal"></span></div>
+      </div>
+    </section>
+
+    <section class="card" id="send-card" hidden>
+      <h2>2. Send with a pause</h2>
+      <form id="send-form">
+        <label>Amount (XLM)
+          <input id="amount" type="number" min="0.0000001" step="0.0000001" value="5" required>
+        </label>
+        <label>Why are you paying?
+          <select id="reason" required></select>
+        </label>
+        <label>What did the message say? <span class="muted">(optional, stays on this page)</span>
+          <textarea id="note" rows="2" placeholder="e.g. Pay the registration fee today to start"></textarea>
+        </label>
+        <div id="check" class="check" hidden></div>
+        <label>Undo window
+          <select id="window">
+            <option value="60">1 minute (quick demo)</option>
+            <option value="600">10 minutes</option>
+            <option value="3600">1 hour</option>
+            <option value="86400">24 hours</option>
+          </select>
+        </label>
+        <button id="send-btn" type="submit">Send with undo window</button>
+      </form>
+    </section>
+
+    <section class="card" id="payments-card" hidden>
+      <h2>3. Your payments</h2>
+      <ul id="payments" class="payments"></ul>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+  </main>
+
+  <footer>
+    <p>This is PausePay's simple mode: an undo window using Stellar's built-in claimable balances, with no contract. <a href="./">Try PausePay Guardian</a>, the full version with a trusted guardian.</p>
+    <p>Built for Stellar Hacks: Full Orbit (2026). Open source.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js" crossorigin="anonymous"></script>
+  <script type="importmap">{ "imports": { "@stellar/stellar-sdk": "./web/sdk-shim.js" } }</script>
+  <script type="module" src="web/app.js"></script>
+</body>
+</html>

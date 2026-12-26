@@ -3,48 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PausePay: an undo window for Stellar payments</title>
-  <meta name="description" content="Send money with a short undo window, enforced by the Stellar network. Testnet demo.">
+  <title>PausePay Guardian: a second pair of eyes for risky payments</title>
+  <meta name="description" content="Send money with an undo window and a trusted guardian who can freeze a suspicious payment, but never take it. Built on Stellar.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guardian.css">
 </head>
 <body>
   <header>
-    <h1>Pause<span>Pay</span></h1>
-    <p class="tag">Send money with an undo window. The Stellar network enforces it.</p>
+    <h1>Pause<span>Pay</span> <small>Guardian</small></h1>
+    <p class="tag">Scammers talk people into sending money. PausePay gives their family a few minutes to stop it.</p>
     <p class="banner">Testnet demo: the coins are free and have no value. Never type a real wallet's secret key here.</p>
   </header>
 
   <main>
     <section class="card how">
       <h2>How it works</h2>
-      <ol>
-        <li><b>You send.</b> The money waits in an envelope the network holds.</li>
-        <li><b>Undo window.</b> Until the timer ends, only <em>you</em> can take it back.</li>
-        <li><b>Then it's theirs.</b> After the timer, only the receiver can collect.</li>
+      <ol class="steps">
+        <li><b>Gran sends money.</b> It waits in a Stellar smart contract, not with the receiver.</li>
+        <li><b>The undo window.</b> Gran can take it back. Her trusted guardian (Daughter) can <b>freeze</b> it if it looks like a scam.</li>
+        <li><b>Brake, not steering wheel.</b> The guardian can freeze or release, but can <b>never</b> take the money. A frozen payment only goes back to Gran, or on to the receiver if released.</li>
+        <li><b>After the window</b>, if nobody stopped it, the receiver collects.</li>
       </ol>
     </section>
 
     <section class="card">
-      <h2>1. Wallets</h2>
-      <p class="muted">Demo mode makes two test wallets in this browser, so you can play both sender and receiver.</p>
-      <button id="setup-btn">Create demo wallets</button>
-      <div id="wallets" class="wallets" hidden>
-        <div><span class="label">Sender</span><code id="sender-addr"></code><span id="sender-bal"></span></div>
-        <div><span class="label">Receiver</span><code id="receiver-addr"></code><span id="receiver-bal"></span></div>
+      <h2>1. Meet the family</h2>
+      <p class="muted">Demo mode makes three free testnet wallets in this browser so you can play every role.</p>
+      <button id="setup-btn">Create the demo family</button>
+      <div id="family" class="family" hidden>
+        <div class="person gran"><b>Gran</b><span class="role">sender</span><code id="gran-addr"></code><span id="gran-bal"></span></div>
+        <div class="person daughter"><b>Daughter</b><span class="role">guardian</span><code id="daughter-addr"></code><span id="daughter-bal"></span></div>
+        <div class="person stranger"><b>Stranger</b><span class="role">receiver</span><code id="stranger-addr"></code><span id="stranger-bal"></span></div>
       </div>
     </section>
 
     <section class="card" id="send-card" hidden>
-      <h2>2. Send with a pause</h2>
+      <h2>2. Gran sends money</h2>
       <form id="send-form">
         <label>Amount (XLM)
-          <input id="amount" type="number" min="0.0000001" step="0.0000001" value="5" required>
+          <input id="amount" type="number" min="1" step="1" value="50" required>
         </label>
-        <label>Why are you paying?
+        <label>Why is Gran paying?
           <select id="reason" required></select>
         </label>
-        <label>What did the message say? <span class="muted">(optional, stays on this page)</span>
-          <textarea id="note" rows="2" placeholder="e.g. Pay the registration fee today to start"></textarea>
+        <label>What did the message or caller say? <span class="muted">(optional, stays on this page)</span>
+          <textarea id="note" rows="2" placeholder="e.g. This is your bank's fraud team. Move your savings to a safe account now."></textarea>
         </label>
         <div id="check" class="check" hidden></div>
         <label>Undo window
@@ -55,24 +58,27 @@
             <option value="86400">24 hours</option>
           </select>
         </label>
+        <label class="inline"><input id="use-guardian" type="checkbox" checked> Let Daughter watch this payment (guardian)</label>
         <button id="send-btn" type="submit">Send with undo window</button>
       </form>
     </section>
 
     <section class="card" id="payments-card" hidden>
-      <h2>3. Your payments</h2>
+      <h2>3. What happens next</h2>
+      <p class="muted">Each button asks the smart contract. The contract, not this page, decides who may act.</p>
       <ul id="payments" class="payments"></ul>
     </section>
 
-    <p id="message" class="message" role="status"></p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
   </main>
 
   <footer>
-    <p>Built for Stellar Hacks: Full Orbit (2026). Open source. Uses Stellar claimable balances on testnet.</p>
+    <p>Contract on testnet: <a id="contract-link" href="#" target="_blank" rel="noopener"><code id="contract-id"></code></a></p>
+    <p>Also try <a href="classic.html">Simple undo</a> (no contract, Stellar claimable balances). Open source: <a href="https://github.com/Blobis607/pausepay" target="_blank" rel="noopener">GitHub</a>. Built for Stellar Hacks: Full Orbit (2026).</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.5.0/dist/stellar-sdk.min.js" crossorigin="anonymous"></script>
   <script type="importmap">{ "imports": { "@stellar/stellar-sdk": "./web/sdk-shim.js" } }</script>
-  <script type="module" src="web/app.js"></script>
+  <script type="module" src="web/guardian-app.js"></script>
 </body>
 </html>

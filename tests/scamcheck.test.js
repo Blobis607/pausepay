@@ -31,6 +31,18 @@ test("pressure words match whole words only", () => {
   assert.deepEqual(assessPayment({ reasonId: "known-person", note: "nowhere coffee" }).pressureWords, []);
 });
 
+test("a 'move your money to a safe account' call is high risk, with pressure words spotted", () => {
+  const a = assessPayment({ reasonId: "bank-or-official", note: "Bank fraud team: move it to a safe account now" });
+  assert.equal(a.level, "high");
+  assert.deepEqual(a.pressureWords.sort(), ["now", "safe"]);
+});
+
+test("every high-risk reason suggests the 24-hour window", () => {
+  for (const r of REASONS.filter((x) => x.level === "high")) {
+    assert.equal(assessPayment({ reasonId: r.id }).suggestedWindowSeconds, SUGGESTED_WINDOW.high, r.id);
+  }
+});
+
 test("an unknown reason is refused", () => {
   assert.throws(() => assessPayment({ reasonId: "nope" }), /Pick a reason/);
 });
