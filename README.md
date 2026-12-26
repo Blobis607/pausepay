@@ -7,6 +7,7 @@ Scammers rarely hack anyone now. They *persuade* people to send the money themse
 PausePay gives every risky payment an **undo window** and an optional **guardian**: a trusted family member or friend who can **freeze** a suspicious payment before the receiver can collect it. The guardian has a brake pedal, not a steering wheel: they can stop a payment, but they can **never** take the money.
 
 **Try it (testnet):** https://blobis607.github.io/pausepay/
+**Demo video (1:36):** https://youtu.be/GzxD2M4AhYM
 **Contract (testnet):** [`CAAHZFFY4MVJNQXMUDZCDFFMAZLPXBB35U5S2H4KTJNMT6HORRZFGFAA`](https://stellar.expert/explorer/testnet/contract/CAAHZFFY4MVJNQXMUDZCDFFMAZLPXBB35U5S2H4KTJNMT6HORRZFGFAA)
 **Proof of every step:** [proof/guardian-testnet.md](proof/guardian-testnet.md)
 
