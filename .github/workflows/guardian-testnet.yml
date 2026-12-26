@@ -1,0 +1,42 @@
+# Press "Run workflow" on GitHub (Actions tab) to:
+#   1. build the PausePay Guardian contract,
+#   2. deploy it to Stellar TESTNET with fresh free accounts,
+#   3. act out the three stories (scam stopped, false alarm released, no guardian),
+#   4. save every transaction link to proof/ and commit it to the repo.
+# Testnet only. No secrets are used or stored.
+name: guardian-testnet-demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-and-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32v1-none
+      - name: Build the contract
+        working-directory: contracts/guardian
+        run: cargo build --target wasm32v1-none --release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Deploy to testnet and run the stories
+        run: node scripts/guardian-demo.js contracts/guardian/target/wasm32v1-none/release/pausepay_guardian.wasm
+      - name: Save the proof to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proof/
+          git commit -m "Testnet proof: PausePay Guardian demo run" || echo "nothing to commit"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guardian-proof-and-wasm
+          path: |
+            proof/
+            contracts/guardian/target/wasm32v1-none/release/pausepay_guardian.wasm

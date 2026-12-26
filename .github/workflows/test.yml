@@ -1,6 +1,5 @@
 # Runs PausePay's tests on GitHub's computers every time code changes.
 # A green tick on the repo means all tests passed.
-# Node 22.12+ is required by @stellar/stellar-sdk 17.
 name: tests
 
 on:
@@ -8,12 +7,30 @@ on:
   pull_request:
 
 jobs:
-  test:
+  web-and-cli:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22 # @stellar/stellar-sdk 17 needs Node 22.12+
       - run: npm install
       - run: npm test
+      - run: node --check scripts/guardian-demo.js
+
+  guardian-contract:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts/guardian
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32v1-none && rustup component add clippy rustfmt
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo build --target wasm32v1-none --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pausepay_guardian.wasm
+          path: contracts/guardian/target/wasm32v1-none/release/pausepay_guardian.wasm

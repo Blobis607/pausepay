@@ -1,3 +1,5 @@
 node_modules/
 .pausepay-state.json
 .env
+contracts/guardian/target/
+contracts/guardian/test_snapshots/
